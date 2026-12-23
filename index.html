@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>현황판</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="현황판"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<script>
+/* ▼▼▼ 현황판 주소 (…/exec) ▼▼▼ */
+const BOARD_URL = "https://script.google.com/macros/s/AKfycbwHSvp7cdmaL3vaKQaeu3RuDdGOYnnn9KzV5DtXYr0qlZ44mxWUp91TxB7BFdylIaAgbw/exec";
+/* ▲▲▲ 여기만 고치면 됩니다 ▲▲▲ */
+const READY = /^https:\/\/script\.google\.com\/.+\/exec$/.test(BOARD_URL.trim());
+const APP = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || /[?&]app=1/.test(location.search);
+if (READY && APP) location.replace(BOARD_URL.trim());   // 아이콘으로 열면 바로 현황판으로
+</script>
+<style>body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#F3F1EE;color:#141414;font-size:17px;line-height:1.6}main{max-width:460px;margin:auto;padding:32px 20px;text-align:center}
+img{width:96px;height:96px;border-radius:22px;border:1px solid #E3E1DD}h1{font-size:24px;margin:14px 0 20px}.c{background:#fff;border:1px solid #E3E1DD;border-radius:14px;padding:16px 18px;text-align:left;margin-bottom:12px}ol{margin:8px 0 0;padding-left:22px}
+.b{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;background:#141414;color:#fff;text-decoration:none;margin-bottom:12px;font-family:inherit}.s{background:#fff;color:#141414;border:1.5px solid #E3E1DD}.e{color:#C93800;font-weight:700}</style></head>
+<body><main><img src="icon-192.png" alt=""><h1>현황판</h1><div id="box"></div></main>
+<script>
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), box = document.getElementById("box"), kakao = /KAKAOTALK/i.test(ua), pc = !ios && !/Android/i.test(ua);
+const open = `<a class="b s" href="${BOARD_URL.trim()}">설치하지 않고 바로 열기</a>`;
+if (!READY) box.innerHTML = `<div class="c e">현황판 주소가 아직 없거나 형식이 달라요. index.html 의 BOARD_URL 을 확인해 주세요.</div>`;
+else if (kakao) box.innerHTML = `<div class="c"><b>카카오톡 안에서는 설치할 수 없어요.</b><br>아래 버튼을 눌러 ${ios ? "사파리" : "크롬"}로 열어 주세요.</div><a class="b" href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}">다른 브라우저로 열기</a>`;
+else box.innerHTML = `<button class="b" id="ins" style="display:none">설치</button><div class="c"><b>${ios ? "아이폰 (사파리)" : pc ? "PC (크롬)" : "갤럭시 (크롬)"}</b><ol>${pc ? "<li>위의 [설치] 버튼, 또는 주소창 오른쪽 설치 아이콘 누르기</li>" : ios ? "<li>공유 버튼 □↑ 누르기</li><li><b>홈 화면에 추가</b> 누르기</li>" : "<li>오른쪽 위 ⋮ 누르기</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b> 누르기</li>"}<li>새로 생긴 아이콘으로 열기</li></ol></div>` + open;
+let ev; addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; const b = document.getElementById("ins"); if (b) { b.style.display = "block"; b.onclick = () => ev.prompt(); } });
+</script></body></html>
